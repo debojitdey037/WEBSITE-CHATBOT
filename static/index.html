@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>RAG Chatbot — Knowledge Base Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <h1>RAG Chatbot</h1>
+          <p class="subtitle">Retrieval-Augmented Generation Assistant</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="provider-badge" class="badge" title="Active RAG provider">Mode: loading…</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost" aria-label="Toggle color theme">
+          <span class="theme-label-dark">Dark mode</span>
+          <span class="theme-label-light">Light mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Knowledge Base">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Knowledge Base</h2>
+            <button id="load-sample-btn" type="button" class="btn btn-small btn-secondary">
+              Load sample
+            </button>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input
+              id="file-input"
+              type="file"
+              accept=".txt,.md,.pdf,.csv,.json,.log,.py"
+              multiple
+            >
+            <strong>Upload files</strong>
+            <span>PDF, Markdown, TXT, CSV, JSON</span>
+          </label>
+
+          <form id="text-form" class="text-form">
+            <label for="doc-title" class="sr-only">Document title</label>
+            <input
+              id="doc-title"
+              type="text"
+              placeholder="Note title (e.g. Company FAQ)"
+              required
+              maxlength="160"
+            >
+            <label for="doc-content" class="sr-only">Document content</label>
+            <textarea
+              id="doc-content"
+              rows="3"
+              placeholder="Paste text or notes to index…"
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-primary">Add to Knowledge Base</button>
+          </form>
+
+          <p id="ingest-status" class="status-msg" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel docs-panel">
+          <div class="panel-header">
+            <h2>Indexed Documents</h2>
+            <span id="doc-count" class="count-pill">0</span>
+          </div>
+          <ul id="doc-list" class="doc-list" aria-live="polite"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-main">
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation">
+          <div class="empty-state" id="empty-state">
+            <h2>Ask questions grounded in your documents</h2>
+            <p>
+              Upload a PDF/Markdown/text file or click <strong>Load sample</strong> in the
+              sidebar, then ask anything about its contents.
+            </p>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-composer">
+          <label for="question-input" class="sr-only">Ask a question</label>
+          <textarea
+            id="question-input"
+            rows="2"
+            placeholder="Ask a question about your documents… (Enter to send, Shift+Enter for newline)"
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <button id="clear-chat-btn" type="button" class="btn btn-ghost">Clear chat</button>
+            <button id="send-btn" type="submit" class="btn btn-primary">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
